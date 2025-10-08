@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Homework6</string>
+
+    <string name="greeting_user">Hi, David</string>
+    <string name="explore_world">Explore the world</string>
+    <string name="search_places_hint">Search places</string>
+    <string name="popular_places">Popular places</string>
+    <string name="view_all">View all</string>
+    <string name="tag_most_viewed">Most Viewed</string>
+    <string name="tag_nearby">Nearby</string>
+    <string name="tag_latest">Latest</string>
+
+    <string name="andes_description">This vast mountain range is renowned for its remarkable diversity in terms of topography and climate. It features towering peaks, active volcanoes, deep canyons, expansive plateaus, and glaciers. It is home to a rich variety of flora and fauna, including the majestic Andean condor.</string>
+
+</resources>
