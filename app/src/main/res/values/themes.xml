@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.PhotoAuthApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/primary_color</item>
+
+        <item name="android:statusBarColor" tools:targetApi="l">@color/white</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:windowBackground">@color/white</item>
+
+        <item name="android:textColor">@color/black</item>
+
+    </style>
+
+    <style name="Theme.Homework7" parent="Theme.MaterialComponents.Light" />
+</resources>
