@@ -1,117 +1,125 @@
 package com.example.homework8
 
+import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
-import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.example.homework8.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
     private val userList = mutableListOf<User>()
+    private var deletedUserCount = 0
 
-    private lateinit var etFirstName: EditText
-    private lateinit var etLastName: EditText
-    private lateinit var etAge: EditText
-    private lateinit var etEmail: EditText
-    private lateinit var tvMessage: TextView
+    private lateinit var binding: ActivityMainBinding
+
+    private val startAddUserActivity = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val data: android.content.Intent? = result.data
+            val newUser = data?.getSerializableExtra(AddUserActivity.EXTRA_NEW_USER) as? User
+
+            if (newUser != null) {
+                val userExists = userList.any { it.email == newUser.email }
+
+                if (userExists) {
+                    displayMessage(getString(R.string.err_user_exists), false)
+                } else {
+                    userList.add(newUser)
+                    displayMessage(getString(R.string.msg_user_added_success), true)
+                    clearFields()
+                }
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
 
-        initializeViews()
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
         setupListeners()
-        updateCountMessage(" მომხმარებლების რაოდენობა: ${userList.size}")
-    }
-
-    private fun initializeViews() {
-        etFirstName = findViewById(R.id.etFirstName)
-        etLastName = findViewById(R.id.etLastName)
-        etAge = findViewById(R.id.etAge)
-        etEmail = findViewById(R.id.etEmail)
-        tvMessage = findViewById(R.id.tvMessage)
+        updateCountMessage(getString(R.string.msg_initial_app_status))
     }
 
     private fun setupListeners() {
-        findViewById<Button>(R.id.btnAddUser).setOnClickListener { addUser() }
-        findViewById<Button>(R.id.btnRemoveUser).setOnClickListener { removeUser() }
-        findViewById<Button>(R.id.btnUpdateUser).setOnClickListener { updateUser() }
+        binding.btnAddUser.setOnClickListener {
+            val intent = android.content.Intent(this, AddUserActivity::class.java)
+            startAddUserActivity.launch(intent)
+        }
+
+        binding.btnRemoveUser.setOnClickListener { removeUser() }
+        binding.btnUpdateUser.setOnClickListener { updateUser() }
     }
 
     private fun displayMessage(message: String, isSuccess: Boolean) {
-        tvMessage.text = message
-        tvMessage.setTextColor(if (isSuccess) Color.GREEN else Color.RED)
+        binding.tvMessage.text = message
+        binding.tvMessage.setTextColor(if (isSuccess) Color.GREEN else Color.RED)
 
-        tvMessage.postDelayed({
-            updateCountMessage("მომხმარებლების რაოდენობა: ${userList.size}")
+        binding.tvMessage.postDelayed({
+            updateCountMessage(message)
         }, 1500)
     }
 
-    private fun updateCountMessage(message: String) {
-        tvMessage.text = message
-        tvMessage.setTextColor(Color.BLACK)
+    private fun updateCountMessage(statusMessage: String) {
+        val totalUsers = userList.size
+        val countMessage = getString(R.string.status_count, totalUsers, deletedUserCount)
+
+        if (!statusMessage.contains("successfully") && !statusMessage.contains("exists")) {
+            binding.tvMessage.text = countMessage
+        } else {
+            binding.tvMessage.text = getString(R.string.status_combined, statusMessage, countMessage)
+        }
+
+        binding.tvMessage.setTextColor(Color.BLACK)
     }
 
     private fun clearFields() {
-        etFirstName.text.clear()
-        etLastName.text.clear()
-        etAge.text.clear()
-        etEmail.text.clear()
+        binding.etFirstName.text.clear()
+        binding.etLastName.text.clear()
+        binding.etAge.text.clear()
+        binding.etEmail.text.clear()
     }
 
     private fun getValidatedInput(): User? {
-        val firstName = etFirstName.text.toString().trim()
-        val lastName = etLastName.text.toString().trim()
-        val ageText = etAge.text.toString().trim()
-        val email = etEmail.text.toString().trim()
+        val firstName = binding.etFirstName.text.toString().trim()
+        val lastName = binding.etLastName.text.toString().trim()
+        val ageText = binding.etAge.text.toString().trim()
+        val email = binding.etEmail.text.toString().trim()
 
         if (firstName.isEmpty() || lastName.isEmpty() || ageText.isEmpty() || email.isEmpty()) {
-            displayMessage("შეავსეთ ყველა ველი!", false)
+            displayMessage(getString(R.string.err_fill_all_fields), false)
             return null
         }
 
         val age = ageText.toIntOrNull()
         if (age == null || age <= 0) {
-            displayMessage("ასაკი არასწორია!", false)
+            displayMessage(getString(R.string.err_age_invalid), false)
             return null
         }
 
         return User(firstName, lastName, age, email)
     }
 
-    private fun addUser() {
-        val newUser = getValidatedInput() ?: return
-
-        val userExists = userList.any { it.email == newUser.email }
-
-        if (userExists) {
-            displayMessage("User already exists", false)
-        } else {
-            userList.add(newUser)
-            displayMessage("User added successfully", true)
-            clearFields()
-        }
-    }
-
     private fun removeUser() {
-        val emailToRemove = etEmail.text.toString().trim()
+        val emailToRemove = binding.etEmail.text.toString().trim()
 
         if (emailToRemove.isEmpty()) {
-            displayMessage("შეიყვანეთ ელ.ფოსტა წასაშლელად!", false)
+            displayMessage(getString(R.string.err_enter_email_to_remove), false)
             return
         }
 
         val initialSize = userList.size
-        userList.removeAll { it.email == emailToRemove }
-        val removed = userList.size < initialSize
 
-        if (removed) {
-            displayMessage("User deleted successfully", true)
+        val wasRemoved = userList.removeAll { it.email == emailToRemove }
+
+        if (wasRemoved) {
+            deletedUserCount++
+            displayMessage(getString(R.string.msg_user_deleted_success), true)
             clearFields()
         } else {
-            displayMessage("User does not exits", false)
+            displayMessage(getString(R.string.err_user_not_found), false)
         }
     }
 
@@ -131,10 +139,10 @@ class MainActivity : AppCompatActivity() {
 
             userList[index] = updatedUser
 
-            displayMessage("User updated successfully", true)
+            displayMessage(getString(R.string.msg_user_updated_success), true)
             clearFields()
         } else {
-            displayMessage("User does not exits", false)
+            displayMessage(getString(R.string.err_user_not_found), false)
         }
     }
 }
