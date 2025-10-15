@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">summary2</string>
+
+    <string name="hint_first_name">First Name</string>
+    <string name="hint_last_name">Last Name</string>
+    <string name="hint_birth_day">Birth Day (DD MM YYYY)</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_email">Email (Unique ID)</string>
+
+    <string name="btn_add_user">Add User</string>
+    <string name="btn_remove_user">Remove User</string>
+    <string name="btn_update_user">Update User</string>
+    <string name="btn_view_list">View User List</string>
+    <string name="btn_confirm_add">Confirm Add User</string>
+
+    <string name="msg_user_added_success">User added successfully</string>
+    <string name="msg_user_deleted_success">User deleted successfully</string>
+    <string name="msg_user_updated_success">User updated successfully</string>
+    <string name="msg_initial_app_status">აპლიკაცია მუშაობს.</string>
+
+    <string name="err_user_exists">User already exists</string>
+    <string name="err_user_not_found">User not found</string>
+    <string name="err_fill_all_fields">შეავსეთ ყველა ველი!</string>
+    <string name="err_birth_day_invalid">დაბადების თარიღი არასწორია (გამოიყენეთ DD MM YYYY).</string>
+    <string name="err_email_invalid">არასწორი მეილი.</string>
+    <string name="err_enter_email">შეიყვანეთ ელ.ფოსტა ოპერაციისთვის!</string>
+
+    <string name="status_count">მიმდინარე მომხმარებლები: %1$d | წაშლილია: %2$d</string>
+    <string name="status_combined">%1$s \n%2$s</string>
+    <string name="add_user_screen_initial">შეიყვანეთ ახალი მომხმარებლის მონაცემები</string>
+</resources>
