@@ -1,5 +1,4 @@
 package com.example.homework10
-
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -48,7 +47,6 @@ class UserDetailsFragment : Fragment() {
         val etLastName: EditText = dialogView.findViewById(R.id.et_dialog_last_name)
         val etAge: EditText = dialogView.findViewById(R.id.et_dialog_age)
         val etEmail: EditText = dialogView.findViewById(R.id.et_dialog_email)
-
         etFirstName.setText(currentUser.firstName)
         etLastName.setText(currentUser.lastName)
         etAge.setText(currentUser.age.toString())

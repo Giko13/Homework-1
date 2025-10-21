@@ -8,12 +8,8 @@
     <fragment
         android:id="@+id/userListFragment"
         android:name="com.example.homework10.UserListFragment"
-        android:label="User List"
-        tools:layout="@layout/fragment_user_list">
-
-        <action
-            android:id="@+id/action_userListFragment_to_userAddFragment"
-            app:destination="@id/userAddFragment" />
+        android:label="UserListFragment"
+        tools:layout="@layout/fragment_user_list" >
 
         <action
             android:id="@+id/action_userListFragment_to_userDetailsFragment"
@@ -22,16 +18,11 @@
     </fragment>
 
     <fragment
-        android:id="@+id/userAddFragment"
-        android:name="com.example.homework10.UserAddFragment"
-        android:label="Add New User"
-        tools:layout="@layout/fragment_user_add" />
-
-    <fragment
         android:id="@+id/userDetailsFragment"
         android:name="com.example.homework10.UserDetailsFragment"
-        android:label="User Details"
-        tools:layout="@layout/fragment_user_details">
+        android:label="UserDetailsFragment"
+        tools:layout="@layout/fragment_user_details" >
+
         <argument
             android:name="userObject"
             app:argType="com.example.homework10.User" />
