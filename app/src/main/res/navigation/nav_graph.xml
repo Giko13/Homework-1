@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/addressListFragment">
+
+    <fragment
+        android:id="@id/addressListFragment"
+        android:name="com.example.homework13.AddressListFragment"
+        android:label="Address List"
+        tools:layout="@layout/fragment_address_list" >
+
+        <action
+            android:id="@+id/action_addressListFragment_to_editAddressFragment"
+            app:destination="@id/editAddressFragment" />
+
+        <action
+            android:id="@+id/action_to_addAddress"
+            app:destination="@+id/editAddressFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@id/editAddressFragment"
+        android:name="com.example.homework13.EditAddressFragment"
+        android:label="Edit Address"
+        tools:layout="@layout/fragment_edit_address" >
+
+        <argument
+            android:name="address"
+            app:argType="com.example.homework13.Address"
+            app:nullable="true"
+            android:defaultValue="@null"/>
+
+        <action
+            android:id="@+id/action_editAddressFragment_to_addressListFragment"
+            app:destination="@+id/addressListFragment"
+            app:popUpTo="@id/addressListFragment"
+            app:popUpToInclusive="true"
+            />
+
+    </fragment>
+
+</navigation>
