@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c1",
+    "type": "VISA",
+    "lastFourDigits": "8378",
+    "maskedNumber": "4364 1345 8932 8378",
+    "cardholderName": "SURIE PHOM",
+    "expiryDate": "03/26"
+  },
+  {
+    "id": "c2",
+    "type": "MASTERCARD",
+    "lastFourDigits": "9999",
+    "maskedNumber": "5412 3658 7890 9999",
+    "cardholderName": "JOHN DOE",
+    "expiryDate": "01/25"
+  },
+  {
+    "id": "c3",
+    "type": "VISA",
+    "lastFourDigits": "1111",
+    "maskedNumber": "4000 0000 0000 1111",
+    "cardholderName": "ALICE SMITH",
+    "expiryDate": "12/24"
+  }
+]
