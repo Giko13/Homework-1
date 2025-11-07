@@ -1,0 +1,67 @@
+[
+  {
+    "field_id": 101,
+    "hint": "Username",
+    "field_type": "input",
+    "keyboard": "text",
+    "required": false,
+    "is_active": true
+  },  {
+  "field_id": 102,
+  "hint": "Email",
+  "field_type": "input",
+  "keyboard": "email",
+  "required": true,
+  "is_active": true
+},
+  {
+    "field_id": 103,
+    "hint": "Phone",
+    "field_type": "input",
+    "keyboard": "number",
+    "required": true,
+    "is_active": true
+  },
+  {
+    "field_id": 201,
+    "hint": "Full Name",
+    "field_type": "input",
+    "keyboard": "text",
+    "required": true,
+    "is_active": true
+  },
+  {
+    "field_id": 202,
+    "hint": "Birthday",
+    "field_type": "chooser",
+    "keyboard": null,
+    "required": true,
+    "is_active": true,
+    "options": null
+  },
+  {
+    "field_id": 203,
+    "hint": "Gender",
+    "field_type": "chooser",
+    "keyboard": null,
+    "required": true,
+    "is_active": true,
+    "options": ["Male", "Female", "Other"]
+  },
+  {
+    "field_id": 301,
+    "hint": "PIN",
+    "field_type": "input",
+    "keyboard": "numberPassword",
+    "required": true,
+    "is_active": true
+  },
+  {
+    "field_id": 302,
+    "hint": "CONFIRM PIN",
+    "field_type": "input",
+    "keyboard": "numberPassword",
+    "required": true,
+    "is_active": true
+  }
+]
