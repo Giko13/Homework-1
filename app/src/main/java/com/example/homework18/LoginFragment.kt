@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.example.homework18.R
 import com.example.homework18.api.RetrofitClient
+import com.example.homework18.data.TokenManager
 import com.example.homework18.databinding.FragmentLoginBinding
 import com.example.homework18.models.AuthErrorResponse
 import com.example.homework18.models.AuthRequest
@@ -33,7 +34,6 @@ class LoginFragment : Fragment() {
             handleLogin()
         }
     }
-
     private fun handleLogin() {
         val email = binding.etEmail.text.toString().trim()
         val password = binding.etPassword.text.toString().trim()
@@ -41,16 +41,18 @@ class LoginFragment : Fragment() {
             Toast.makeText(requireContext(), "გთხოვთ შეავსოთ ყველა ველი", Toast.LENGTH_SHORT).show()
             return
         }
+        val tokenManager = TokenManager(requireContext())
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val request = AuthRequest(email = email, password = password)
                 val response = RetrofitClient.authService.loginUser(request)
-
                 CoroutineScope(Dispatchers.Main).launch {
                     if (response.isSuccessful && response.body() != null) {
                         val token = response.body()!!.token
-                        showHomeFragment(token)
+                        tokenManager.saveToken(token)
+
+                        showProfileFragment()
                     } else {
                         val errorBody = response.errorBody()?.string()
                         val errorResponse = Gson().fromJson(errorBody, AuthErrorResponse::class.java)
@@ -66,18 +68,11 @@ class LoginFragment : Fragment() {
             }
         }
     }
-
-    private fun showHomeFragment(token: String) {
-        val homeFragment = HomeFragment().apply {
-            arguments = Bundle().apply {
-                putString("AUTH_TOKEN", token)
-            }
-        }
+    private fun showProfileFragment() {
         parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, homeFragment)
+            .replace(R.id.fragment_container, ProfileFragment())
             .commit()
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

@@ -8,7 +8,6 @@ import com.example.homework18.R
 import com.example.homework18.databinding.FragmentWelcomeBinding
 
 class WelcomeFragment : Fragment() {
-
     private var _binding: FragmentWelcomeBinding? = null
     private val binding get() = _binding!!
     override fun onCreateView(
@@ -18,7 +17,6 @@ class WelcomeFragment : Fragment() {
         _binding = FragmentWelcomeBinding.inflate(inflater, container, false)
         return binding.root
     }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.btnRegister.setOnClickListener {

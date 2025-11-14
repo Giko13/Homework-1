@@ -27,7 +27,6 @@ class RegisterFragment : Fragment() {
         _binding = FragmentRegisterBinding.inflate(inflater, container, false)
         return binding.root
     }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -35,7 +34,6 @@ class RegisterFragment : Fragment() {
             handleRegister()
         }
     }
-
     private fun handleRegister() {
         val email = binding.etEmail.text.toString().trim()
         val password = binding.etPassword.text.toString().trim()
@@ -43,12 +41,10 @@ class RegisterFragment : Fragment() {
             Toast.makeText(requireContext(), "გთხოვთ შეავსოთ ყველა ველი", Toast.LENGTH_SHORT).show()
             return
         }
-
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val request = AuthRequest(email = email, password = password)
                 val response = RetrofitClient.authService.registerUser(request)
-
                 CoroutineScope(Dispatchers.Main).launch {
                     if (response.isSuccessful && response.body() != null) {
                         val token = response.body()!!.token
@@ -79,7 +75,6 @@ class RegisterFragment : Fragment() {
             .replace(R.id.fragment_container, homeFragment)
             .commit()
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
