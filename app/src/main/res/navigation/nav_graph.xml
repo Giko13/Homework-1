@@ -5,6 +5,18 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/loginFragment">
 
+    <!--
+        Global Action ლოგაუთისთვის.
+        ეს action ხელმისაწვდომია ნებისმიერი ფრაგმენტიდან.
+        ის გადაიყვანს მომხმარებელს loginFragment-ზე და გაასუფთავებს ნავიგაციის ისტორიას (back stack),
+        რათა მომხმარებელი უკან ვეღარ დაბრუნდეს დაცულ გვერდებზე.
+    -->
+    <action
+        android:id="@+id/action_global_to_loginFragment"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.homework20.ui.fragments.LoginFragment"
@@ -14,7 +26,7 @@
         <action
             android:id="@+id/action_loginFragment_to_homeFragment"
             app:destination="@id/homeFragment"
-            app:popUpTo="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
 
         <action
@@ -29,17 +41,13 @@
         android:label="fragment_register"
         tools:layout="@layout/fragment_register">
 
+        <!-- რეგისტრაციის შემდეგ, მომხმარებელი გადადის homeFragment-ზე და ნავიგაციის ისტორია სუფთავდება -->
         <action
             android:id="@+id/action_registerFragment_to_homeFragment"
             app:destination="@id/homeFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
 
-        <action
-            android:id="@+id/action_registerFragment_to_loginFragment"
-            app:destination="@id/loginFragment"
-            app:popUpTo="@id/loginFragment"
-            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -52,11 +60,7 @@
             android:id="@+id/action_homeFragment_to_profileFragment"
             app:destination="@id/profileFragment" />
 
-        <action
-            android:id="@+id/action_homeFragment_to_loginFragment"
-            app:destination="@id/loginFragment"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="true" />
+        <!-- ლოგაუთის action აქედან წაიშალა, რადგან უკვე გვაქვს global action -->
 
     </fragment>
 
@@ -66,11 +70,8 @@
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile">
 
-        <action
-            android:id="@+id/action_profileFragment_to_loginFragment"
-            app:destination="@id/loginFragment"
-            app:popUpTo="@id/nav_graph"
-            app:popUpToInclusive="true" />
+        <!-- ლოგაუთის action აქედანაც წაიშალა, რადგან ვიყენებთ global action-ს -->
+
     </fragment>
 
 </navigation>

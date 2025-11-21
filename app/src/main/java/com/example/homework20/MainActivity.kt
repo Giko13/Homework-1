@@ -1,13 +1,15 @@
-package com.example.homework20.ui
-import android.os.Bundle
+package com.example.homework20
+
 import androidx.appcompat.app.AppCompatActivity
-import com.example.homework20.R
-import com.example.homework20.databinding.ActivityMainBinding
+import android.os.Bundle
+import com.example.homework20.di.ServiceLocator
+
 class MainActivity : AppCompatActivity() {
-    private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_main)
+
+        ServiceLocator.initializeTokenManager(applicationContext)
     }
 }

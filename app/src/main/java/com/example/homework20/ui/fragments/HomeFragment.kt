@@ -1,4 +1,5 @@
 package com.example.homework20.ui.fragments
+
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -15,15 +16,20 @@ import com.example.homework20.ui.viewmodels.home.HomeEvent
 import com.example.homework20.ui.viewmodels.home.HomeViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
 class HomeFragment : Fragment(R.layout.fragment_home) {
+
     private lateinit var viewModel: HomeViewModel
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+
     private val userAdapter by lazy { UserAdapter(emptyList()) }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentHomeBinding.bind(view)
         viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
+
         setupRecyclerView()
         setupListeners()
         observeState()
@@ -52,12 +58,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     userAdapter.updateData(state.users)
 
                     state.profileUser?.let { user ->
-                        binding.profileNameTextView.text =
-                            getString(R.string.user_full_name, user.firstName, user.lastName)
+                        binding.profileNameTextView.text = getString(R.string.user_full_name, user.firstName, user.lastName)
                         binding.profileEmailTextView.text = user.email
                     }
-                    binding.resourceCountTextView.text =
-                        getString(R.string.resource_count, state.resources.size)
+
+                    binding.resourceCountTextView.text = getString(R.string.resource_count, state.resources.size)
                 }
             }
         }
@@ -70,7 +75,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     is HomeEffect.ShowToast -> {
                         Toast.makeText(requireContext(), effect.message, Toast.LENGTH_LONG).show()
                     }
-
                     HomeEffect.NavigateToLogin -> {
                         findNavController().navigate(R.id.action_homeFragment_to_loginFragment)
                     }

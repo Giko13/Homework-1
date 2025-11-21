@@ -4,7 +4,8 @@ plugins {
     alias(libs.plugins.androidx.navigation.safeargs.kotlin)
 }
 
-android {    namespace = "com.example.homework20"
+android {
+    namespace = "com.example.homework20"
     compileSdk = 34
 
     defaultConfig {
@@ -45,21 +46,23 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
-    // Navigation Component (გამოიყენეთ alias-ები)
+    // Navigation Component
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
     // Lifecycle (ViewModel, LiveData)
-    val lifecycleVersion = "2.6.2" // შეგიძლიათ ესეც გადაიტანოთ toml-ში
+    val lifecycleVersion = "2.6.2"
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:$lifecycleVersion")
 
     // Coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    // ↓↓↓ ეს ხაზი იყო დამატებული ↓↓↓
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 
     // Retrofit & JSON
-    val retrofitVersion = "2.9.0" // შეგიძლიათ ესეც გადაიტანოთ toml-ში
+    val retrofitVersion = "2.9.0"
     implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")
     implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
     implementation("com.google.code.gson:gson:2.10.1")
