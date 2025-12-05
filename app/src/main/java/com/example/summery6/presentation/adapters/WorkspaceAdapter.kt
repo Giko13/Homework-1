@@ -31,7 +31,7 @@ class WorkspaceAdapter :
             tvLocation.text = item.location
             tvAltitude.text = "${item.altitude} m"
             tvPrice.text = "${item.price}$"
-            tvStars.text = "⭐️ ${item.stars}"
+            tvStars.text = " ${item.stars}"
 
             Glide.with(img.context)
                 .load(item.image)
