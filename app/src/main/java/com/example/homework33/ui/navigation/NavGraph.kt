@@ -10,7 +10,6 @@ import com.example.homework33.ui.screens.RegisterStep2
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
-
     NavHost(
         navController = navController,
         startDestination = "welcome"
